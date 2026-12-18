@@ -166,13 +166,15 @@ def solve_puzzle(n, grid, cons, tables):
 
 # ------------------------------------------------------------------- main
 def main():
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     in_path = None
     in_id = None
     try:
-        names = sorted(os.listdir("/input"))
+        names = sorted(os.listdir(in_dir))
         if names:
             in_id = names[0]
-            in_path = os.path.join("/input", in_id)
+            in_path = os.path.join(in_dir, in_id)
     except OSError:
         pass
     if in_path is not None:
@@ -211,9 +213,9 @@ def main():
             )
     text = "\n".join(out_lines) + "\n"
     if in_id is not None:
-        os.makedirs("/output", exist_ok=True)
+        os.makedirs(out_dir, exist_ok=True)
         stem = in_id.rsplit(".", 1)[0] if "." in in_id else in_id
-        with open(os.path.join("/output", stem + ".out"), "w") as f:
+        with open(os.path.join(out_dir, stem + ".out"), "w") as f:
             f.write(text)
     else:
         sys.stdout.write(text)
